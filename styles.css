@@ -1,0 +1,254 @@
+/* Wedding Invite – Arabic (A5 Portrait) */
+:root{
+  --sand: #f5efe8;
+  --ivory: #fbf8f4;
+  --ink: #3a2f25;
+  --gold: #b08a47;
+  --gold-2: #d3b170;
+  --shadow: 0 8px 30px rgba(26,17,7,.12);
+}
+
+*{box-sizing:border-box}
+
+html, body{
+  margin:0;
+  background:
+    radial-gradient(1200px 800px at 50% -10%, #fff 0, var(--ivory) 65%, var(--sand) 100%);
+  color:var(--ink);
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  -webkit-font-smoothing: antialiased;
+
+}
+
+.page{
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:28px;
+  
+}
+
+.card{
+  position:relative;
+  width:min(720px, 92vw);
+  min-height: 980px;
+  padding:44px 44px 36px;
+  background:
+    linear-gradient(180deg, #fff 0%, var(--ivory) 40%, var(--sand) 100%);
+  border-radius:22px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.75);
+  overflow:hidden;
+  isolation:isolate;
+  
+}
+
+/* Subtle ornamental emboss */
+.card::before, .card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.card::before {
+  background:
+    radial-gradient(420px 240px at 85% 12%, rgba(255,255,255,.85), transparent 55%),
+    radial-gradient(400px 220px at 12% 15%, rgba(255,255,255,.65), transparent 70%),
+    radial-gradient(520px 300px at 50% 100%, rgba(255,255,255,.4), transparent 90%);
+  mix-blend-mode: screen;
+}
+
+.card::after{
+  background:
+    repeating-linear-gradient(135deg, rgba(176,138,71,.05) 0 18px, rgba(0,0,0,0) 18px 36px);
+  opacity:.45;
+  mask-image: radial-gradient(90% 70% at 50% 30%, #000 40%, transparent 100%);
+}
+
+/* Header */
+.hero{
+  text-align:center;
+  margin-inline:auto;
+  max-width: 620px;
+}
+
+.ribbon{
+  font-family: "Reem Kufi", system-ui, sans-serif;
+  font-weight:600;
+  letter-spacing:.04em;
+  font-size: 70px;
+  color: var(--gold);
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.05));
+  margin-block: 10px 6px;
+}
+.ribbon-2 {
+  font-family: "Scheherazade New", serif;
+  font-size: 22px;
+  color: #ccb08c;
+  line-height: 2.2;
+  text-align: center;
+  max-width: 77%;
+  margin: 20px auto;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.05));
+}
+
+
+.lede{
+  margin: 8px auto 22px;
+  font-size: 19px;
+  line-height: 2;
+  color:#6b5a45;
+}
+
+/* Main body */
+.body{
+  margin-inline:auto;
+  max-width:640px;
+}
+
+.invite-line{
+  text-align:center;
+  font-size:22px;
+  line-height:2.1;
+  margin: 10px 0 26px;
+}
+.hl{ color: var(--gold); font-weight:700; }
+
+.details{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 16px 0 24px;
+}
+.detail{
+  display:flex; align-items:center;
+  padding:14px 14px;
+  border-radius:14px;
+  background: rgba(255,255,255,.75);
+  box-shadow: inset 0 0 0 1px rgba(176,138,71,.14);
+}
+.detail svg{
+  width:20px; height:28px; flex: 0 0 28px;
+  fill: var(--gold);
+}
+.k{
+  font-size:13px;
+  color:#7d6a53;
+}
+.v{
+  font-size:18px;
+  font-weight:700;
+}
+.address{ direction:ltr; unicode-bidi: plaintext; font-weight:700; }
+
+/* Entrances */
+.entrances{
+  display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+  margin: 6px 0 20px;
+}
+.entrance{
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.8));
+  border: 1px solid rgba(176,138,71,.22);
+  border-radius: 16px;
+  padding: 14px 18px;
+  text-align:center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+.entrance-title{
+  font-weight:700; color:#6a573f; margin-bottom:6px;
+}
+.entrance-note{
+  font-size:17px; color:var(--gold); direction:ltr; unicode-bidi: plaintext;
+}
+
+/* Footer */
+.footer-note{
+  text-align:center;
+  color:#6b5a45;
+  margin: 12px auto 16px;
+  font-size:18px;
+}
+.host{
+  text-align:center;
+  font-weight:700;
+  color:#4b3b2b;
+  font-size:18px;
+}
+
+/* Print styles */
+@media print{
+  body{ background:none; }
+  .page{ padding:0; }
+  .card{
+    width: 148mm; /* A5 width */
+    min-height: 210mm; /* A5 height */
+    border-radius:0;
+    box-shadow:none;
+    page-break-inside: avoid;
+  }
+  .print-hint{ display:none; }
+}
+
+.print-hint{
+  margin-top: 14px;
+  font-size: 12px;
+  color:#9c8b75;
+  text-align:center;
+}
+.groom-name{
+    color:#ccb08c;
+    font-size: 60px;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.lede, .invite-line {
+  font-size: x-large;
+}
+
+.details {
+  display: flex;
+  justify-content: space-around;
+}
+
+.detail {
+  text-align: center;
+}
+
+.detail .icon {
+  width: 28px;       /* أصغر شوي */
+  height: 28px;
+  margin: 0 3px 0 0; /* كان فيه مسافة كبيرة، قللتها */
+  color: #b08a47;    /* الذهبي */
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.detail svg {
+  width: 100%;
+  height: 100%;
+}
+
+.detail .v {
+  font-size: 18px;
+  font-weight: bold;
+  color: #6b5630;
+  line-height: 1.6;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.groom-block {
+  display: flex;
+  justify-content: center;   /* يوسّط الكتلة أفقياً */
+  align-items: center;       /* يوسّط الاسم والصورة رأسياً */
+  gap: 20px;                 /* مسافة بين الاسم والصورة */
+  margin: 20px auto;
+}
+
+.groom-name {
+  font-family: "Reem Kufi", serif;
+  font-size: 60px;
+  color: #b08a47;
+  font-weight: bold;
+  margin: 0;
+}
